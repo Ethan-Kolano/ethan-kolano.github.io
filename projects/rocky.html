@@ -15,20 +15,32 @@
 
     <header class="project-header">
       <h1>Rocky</h1>
-      <p class="meta">Personal project · Summer 2026&ndash;present · In progress · Built with my brother</p>
-      <p class="summary">A five-legged walking robot modeled on Rocky from Project Hail Mary. I tested its motion in a physics simulation built from my CAD model, and it now walks and emotes on real hardware. I'm currently working on the shell and more complex motion.</p>
+      <p class="meta">Personal project · Summer 2026&ndash;present · In progress</p>
+      <p class="summary">A five-legged walking robot modeled on Rocky from Project Hail Mary. I tested its motion in a physics simulation built from my CAD model, and the fully printed, shelled robot now walks and emotes on real hardware. I'm currently adding sensors and onboard control.</p>
     </header>
 
+    <!-- Key contributions: the 30-second version of the page. -->
+    <aside class="highlights" aria-label="Key contributions">
+      <h2>Key contributions</h2>
+      <ul>
+        <li>Designed every mechanical part in Fusion 360: five 3-servo legs, brackets, body plates, and a printed rock shell.</li>
+        <li>Brought the CAD into a PyBullet simulation and corrected the part masses with slicer weights so the sim matched the hardware.</li>
+        <li>Fixed tipping in Rocky's uneven five-leg layout by repositioning the feet, raising the worst-case stability margin from 34&nbsp;mm to 81&nbsp;mm.</li>
+        <li>Printed, wired, and assembled the full robot, which walks and emotes on real hardware with the shell on.</li>
+      </ul>
+    </aside>
+
     <!-- Hardware video and sim walking video, side by side (they stack on phones).
-         The home page card images/rocky.jpg is a square frame from the hardware video. -->
+         Hardware wave video is a placeholder until new footage. The home page card images/rocky.jpg
+         is still a frame from the old first-walk video (archived in images/rocky-progress/). -->
     <div class="media-pair">
       <figure>
-        <video src="../images/rocky-hardware.mp4" poster="../images/rocky-hardware-poster.jpg" autoplay muted loop playsinline aria-label="Rocky walking across a living room rug on real hardware"></video>
-        <figcaption>Rocky attempting to walk.</figcaption>
+        <video src="../images/rocky-hardware-wave.mp4" poster="../images/rocky-hardware-wave-poster.jpg" autoplay muted loop playsinline aria-label="The real Rocky, with its rock shell on, raising one leg and waving"></video>
+        <figcaption>Hi! The wave emote on the real robot, shell on.</figcaption>
       </figure>
       <figure>
-        <video src="../images/rocky-sim-walk.mp4" poster="../images/rocky-sim-walk-poster.jpg" autoplay muted loop playsinline aria-label="Rocky walking with a wave gait in the PyBullet simulation"></video>
-        <figcaption>Updated gait in the PyBullet simulation.</figcaption>
+        <video src="../images/rocky-sim-gait.mp4" poster="../images/rocky-sim-gait-poster.jpg" autoplay muted loop playsinline aria-label="Rocky with its rock shell walking in the PyBullet simulation"></video>
+        <figcaption>Current gait in the PyBullet simulation, with the shell on.</figcaption>
       </figure>
     </div>
 
@@ -41,13 +53,14 @@
 
       <section>
         <h2>My Role</h2>
-        <p>The physical robot is all mine. I did all of the mechanical design in Fusion 360, 3D printed and assembled the robot, and soldered and wired all of the electronics. The control code and PyBullet simulation were written with heavy help from AI. My part was deciding what Rocky needed to do, testing stability and gait in the simulation, and tracking down errors until they were resolved. My brother is taking on the vision side and future AI work.</p>
+        <p>The physical robot is all mine. I did all of the mechanical design in Fusion 360, 3D printed and assembled every part, and soldered and wired the electronics. The control code and PyBullet simulation were written with heavy help from Claude (AI), while I set what Rocky needed to do, tested gait and stability in the sim, and tracked down failures until they were fixed. My brother is joining for the next phase, working on vision and autonomy.</p>
       </section>
 
       <section>
         <h2>Design Process</h2>
         <ul>
           <li><strong>Mechanical design.</strong> Every part was modeled in Fusion 360 and 3D printed. Each leg has two DS3218 servos at the hip and an MG995 at the knee. Two PCA9685 driver boards control all 15 servos from an Arduino, powered by a 3S LiPo stepped down to 6&nbsp;V.</li>
+          <li><strong>Shell.</strong> I converted a rock-textured mesh into editable solids that loosely enclose each part. Mesh geometry doesn't edit like normal CAD features, so that was the slow part. The torso shell is split into printable pieces that attach with heat-set inserts near the base and magnets higher up.</li>
           <li><strong>A simulation built from the CAD.</strong> I brought the CAD model into PyBullet, a physics engine, so I could test motions before risking the hardware. Since the sim calculates real physics, the masses and inertias had to be accurate to tell whether the motors could actually lift and move everything. To make the model more accurate, I corrected the part weights exported from Fusion using the weights from the slicer.</li>
           <li><strong>Sim-first testing.</strong> Every gait, pose, and emote ran in the sim first. When something failed, I pinned down which leg it was and what it did, worked out a fix, retested, and only then ran it on the robot.</li>
           <li><strong>Staying upright.</strong> Rocky's odd geometry, with five legs instead of six and uneven spacing between them, made a stable walking gait a real challenge. Even with a simple wave gait, lifting certain legs moved the center of mass outside the planted feet, and Rocky would tip slightly. To fix it, I rotated where each foot rests to widen the footprint and shifted the center of mass ahead of certain lifts.</li>
@@ -57,16 +70,17 @@
 
       <section>
         <h2>Where It Stands</h2>
-        <p>Rocky has stood, walked, and emoted on real hardware. Widening the stance raised the worst-case stability margin in the simulation from 34&nbsp;mm to 81&nbsp;mm. The gait has improved since my last hardware test.</p>
-        <p>Right now I'm designing the shell, which is harder than I expected. I'm turning a rock-textured mesh into editable solids that loosely enclose each part. One leg is partially shelled so far, but I really dislike working with STL files.</p>
+        <p>Rocky is fully printed and assembled, with the rock shell on every leg and on the body, and he has walked and emoted with the full shell on. Widening the stance raised the worst-case stability margin in the simulation from 34&nbsp;mm to 81&nbsp;mm.</p>
+        <p>Right now I'm testing on the real robot: calibrating joint angles, refining the gait and emotes, and tracking down a servo that occasionally cuts out, which looks like a wiring issue. I'm also testing the ToF distance sensors and moving control over to a Jetson Orin Nano. The shell around the upper legs near the hips still needs some work.</p>
       </section>
 
       <section>
         <h2>What's Next</h2>
         <ul>
-          <li>Design how the shell mounts, then finish the details and print it.</li>
-          <li>Test and refine the gait on the real robot.</li>
-          <li>Add the Jetson Orin Nano, a camera, and distance sensors so Rocky can run vision models and reinforcement learning.</li>
+          <li>Finish the shell around the upper legs near the hips.</li>
+          <li>Fix the servo dropout, then keep refining the gait and emotes on the real robot.</li>
+          <li>Finish integrating the ToF sensors and the camera.</li>
+          <li>Voice commands and basic LLM control. My brother is leading that side, and it's close to first tests.</li>
           <li>Add more emotes.</li>
         </ul>
       </section>
@@ -84,23 +98,25 @@
     </div>
 
     <!-- GALLERY: each item has a caption. Copy a <figure> block to add more.
-         class="wide" spans both columns; class="fit" shows the whole image; class="tall" makes it 3:4. -->
+         class="wide" spans both columns; class="fit" shows the whole image; class="tall" makes it 3:4.
+         Older Rocky media (Oct 2026 CAD, mesh shell leg, first sim clips) is kept in images/rocky-progress/
+         for a future progression section. -->
     <div class="gallery">
-      <figure>
-        <img class="fit cad" src="../images/rocky-cad.jpg" alt="Fusion 360 render of the full Rocky assembly without the shell">
-        <figcaption>The full CAD model in Fusion 360, before the shell.</figcaption>
+      <figure class="wide">
+        <img src="../images/rocky-render.jpg" alt="Fusion 360 render of the full Rocky assembly with the rock shell on the body and all five legs">
+        <figcaption>The full assembly in Fusion 360 with the rock shell on.</figcaption>
       </figure>
       <figure>
-        <img class="cad" src="../images/rocky-reference.jpg" alt="Film still of Rocky from Project Hail Mary">
-        <figcaption>Rocky movie reference</figcaption>
+        <img class="tall" src="../images/rocky-leg-frame.jpg" alt="One Rocky leg in Fusion 360 without its shell, showing the printed frame and three servos">
+        <figcaption>A leg without its shell: printed frame, two hip servos, and a knee servo.</figcaption>
       </figure>
       <figure>
-        <img class="fit tall" src="../images/rocky-shell-leg.jpg" alt="One of Rocky's legs with rock-textured shell pieces over the femur and tibia">
-        <figcaption>A leg with the rock shell partway done.</figcaption>
+        <img class="tall" src="../images/rocky-leg-shell.jpg" alt="The same Rocky leg with the rock-textured shell over the upper and lower leg">
+        <figcaption>The same leg with the rock shell over it.</figcaption>
       </figure>
-      <figure>
-        <video class="tall" src="../images/rocky-sim-wave.mp4" poster="../images/rocky-sim-wave-poster.jpg" autoplay muted loop playsinline aria-label="Rocky raising one leg and waving in the simulation"></video>
-        <figcaption>Rocky says hi!</figcaption>
+      <figure class="wide solo">
+        <video class="tall" src="../images/rocky-sim-wave-shell.mp4" poster="../images/rocky-sim-wave-shell-poster.jpg" autoplay muted loop playsinline aria-label="Rocky raising one leg and waving in the simulation"></video>
+        <figcaption>The same wave, tested in the sim before running it on the robot.</figcaption>
       </figure>
     </div>
 

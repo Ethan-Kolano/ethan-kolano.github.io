@@ -15,16 +15,27 @@
 
     <header class="project-header">
       <h1>Robotic Apple Picker End-Effector</h1>
-      <p class="meta">Undergraduate Research Assistant · Intelligent Machines &amp; Materials Lab, Oregon State University · Summer 2025</p>
+      <p class="meta">Undergraduate Researcher · Intelligent Machines &amp; Materials Lab, Oregon State University · Summer 2025</p>
       <p class="summary">A sealed suction-cup end-effector that packages vacuum, sensing, and electronics for a six-axis robot arm picking apples autonomously.</p>
     </header>
+
+    <!-- Key contributions: the 30-second version of the page. -->
+    <aside class="highlights" aria-label="Key contributions">
+      <h2>Key contributions</h2>
+      <ul>
+        <li>Designed the full sealed housing in Fusion 360: two O-ring seals, a custom wire feedthrough, and packaging for the sensors, Arduino, and hose.</li>
+        <li>Sized the O-ring grooves by hand for stretch and compression to hold vacuum on 3D-printed parts.</li>
+        <li>Redesigned the feedthrough after the first version sealed unevenly: one potted hole became 12 individual wire holes on a larger plate.</li>
+        <li>The prototype held vacuum and picked apples in handheld testing.</li>
+      </ul>
+    </aside>
 
     <!-- Main photo and video, side by side (they stack on phones).
          The square photo images/apple-picker.jpg is the home page card. -->
     <div class="media-pair">
       <figure>
-        <img src="../images/apple-picker-hero.jpg" alt="Finished end-effector prototype with an apple in the suction cup">
-        <figcaption>Final prototype with a test apple in the cup.</figcaption>
+        <img class="fit" src="../images/apple-picker-cad.jpg" alt="Colored CAD model of the end-effector: blue housing, orange inner sleeve, red suction cup, and light-blue feedthrough plate">
+        <figcaption>Full assembly in Fusion 360: housing (blue), inner sleeve with the ToF mount (orange), suction cup (red), and wire feedthrough plate (light blue).</figcaption>
       </figure>
       <figure>
         <video src="../images/apple-picker-demo.mp4" poster="../images/apple-picker-demo-poster.jpg" autoplay muted loop playsinline aria-label="Handheld test of the end-effector picking an apple off a test branch"></video>
@@ -47,16 +58,74 @@
       <section>
         <h2>Design Process</h2>
         <ul>
-          <li><strong>Sealing.</strong> The vacuum requirement made sealing the core problem. This was my first time designing with O-rings, so I spent about two weeks researching O-ring types, sizes, and fits before committing to groove dimensions. Holding the groove tolerances on 3D-printed parts was the main challenge across iterations.</li>
-          <li><strong>Electrical feedthrough.</strong> Flex sensor wires had to exit through the sealed base. Commercial feedthroughs were too expensive for a prototype, so I made my own using an acrylic plate with wire holes in the center and screw holes around the perimeter. The wires were sealed with epoxy, given strain relief with hot glue, and the plate sealed to the base with an axial O-ring.</li>
-          <li><strong>Packaging.</strong> The base includes a time-of-flight sensor that sits inside the housing and looks out through the suction cup's opening to detect apple distance, an Arduino sitting outside the housing, and a sealed, third-party air hose nozzle.</li>
+          <li><strong>Sealing.</strong> The vacuum requirement made sealing the core problem. This was my first time designing with O-rings, so I spent about two weeks researching O-ring types, sizes, and fits before committing to groove dimensions. Two O-rings seal the vacuum path: a radial seal where the inner sleeve sits in the housing bore, and a face seal under the feedthrough plate. I sized each ring for about 1.5% stretch onto its groove and 20–30% compression.</li>
+          <li><strong>Seal direction.</strong> Since the inside of the housing is under vacuum, outside air pushes the face-seal O-ring inward. I sized that ring to sit stretched against the groove's inner wall, so the pressure pushes it into a surface it's already touching instead of across the groove.</li>
+          <li><strong>Electrical feedthrough.</strong> Flex sensor wires had to exit through the sealed base. Commercial feedthroughs were too expensive for a prototype, so I made my own: an acrylic plate with wire holes in the center, screwed into heat-set inserts in the housing and sealed with the face-seal O-ring. The wires were sealed with epoxy and given strain relief with hot glue.</li>
+          <li><strong>Feedthrough iteration.</strong> The first version ran every wire through one large hole, and the epoxy didn't fill in evenly around the bundle. I switched to 12 individual wire holes so each wire gets its own epoxy seal. That needed a bigger plate, so the face seal grew from a -117 to a -214 O-ring, sized with the same stretch and compression rules.</li>
+          <li><strong>Packaging.</strong> The time-of-flight sensor sits inside the housing and looks out through the suction cup's opening to detect apple distance. The Arduino mounts outside the housing, and the air hose connects through a sealed, third-party nozzle.</li>
           <li><strong>Fabrication.</strong> I 3D printed the housing and coated the inside and outside surfaces with epoxy to make it airtight, then assembled it with off-the-shelf pipe fittings, O-rings, and a hose clamp.</li>
         </ul>
       </section>
+    </div>
 
+    <!-- Exploded view next to the built prototype -->
+    <div class="media-pair">
+      <figure>
+        <img class="fit" src="../images/apple-picker-exploded.jpg" alt="Exploded CAD view of the end-effector parts">
+        <figcaption>Exploded view: cup, inner sleeve with its radial O-ring, housing with heat-set inserts, face-seal O-ring, feedthrough plate, and M4 screws. The Arduino mounts on the back and the lab's flange adapter sits underneath.</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/apple-picker-hero.jpg" alt="Finished end-effector prototype with an apple in the suction cup">
+        <figcaption>The built prototype with a test apple in the cup.</figcaption>
+      </figure>
+    </div>
+
+    <!-- CAD section: full section on the left, the two seal close-ups stacked on the right. -->
+    <div class="cad-figure">
+      <figure class="cad-figure__main">
+        <img src="../images/apple-picker-section.jpg" alt="Colored section view through the end-effector showing the cup, inner sleeve, housing, feedthrough plate, and both O-rings">
+        <figcaption>Section through the centerline. Air is pulled from the cup down into the housing; two O-rings (dark gray) seal the path.</figcaption>
+      </figure>
+      <div class="cad-figure__side">
+        <figure>
+          <img src="../images/apple-picker-radial-seal.jpg" alt="Close-up section of the radial O-ring groove between the housing and the inner sleeve">
+          <figcaption>Radial seal: the O-ring sits in a 4.8 mm groove in the housing and seals against the inner sleeve.</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/apple-picker-face-seal.jpg" alt="Close-up section of the feedthrough plate, M4 screw, heat-set insert, and face-seal O-ring">
+          <figcaption>Feedthrough face seal: a -214 O-ring under the acrylic plate, clamped by M4 screws into heat-set inserts.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- O-ring sizing: first vs final feedthrough face seal -->
+    <div class="spec">
+      <h2>Feedthrough face seal: first vs. final</h2>
+      <div class="spec__scroll">
+        <table>
+          <thead>
+            <tr><th scope="col"></th><th scope="col">First version</th><th scope="col">Final version</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">O-ring (AS568)</th><td>-117</td><td>-214</td></tr>
+            <tr><th scope="row">Groove inner diameter</th><td>20.6 mm</td><td>25.4 mm</td></tr>
+            <tr><th scope="row">Groove width × depth</th><td>3.07 × 1.98 mm</td><td>4.06 × 2.69 mm</td></tr>
+            <tr><th scope="row">Stretch onto groove</th><td>1.5%</td><td>1.5%</td></tr>
+            <tr><th scope="row">Compression (target)</th><td>20–30%</td><td>20–30%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <figure class="wide-figure">
+      <img src="../images/apple-picker-whiteboard.jpg" alt="Whiteboard notes sizing the gland for a -117 O-ring: cross-section, stretch, compression, gland width and depth">
+      <figcaption>My whiteboard gland sizing for the first feedthrough seal (-117 O-ring), before the plate got bigger.</figcaption>
+    </figure>
+
+    <div class="details">
       <section>
         <h2>Results</h2>
-        <p>The prototype held a vacuum and successfully picked apples during testing. However, it wasn't fully finished: the intake hose still needed a permanent welded mount, but the system held vacuum and picked apples regardless. The planned next step was remaking the housing in an inherently airtight material instead of an epoxy-coated print.</p>
+        <p>The prototype held vacuum and picked apples in handheld testing. It wasn't fully finished: the intake hose still needed a permanent welded mount, and the planned next step was remaking the housing in an inherently airtight material instead of an epoxy-coated print.</p>
       </section>
 
       <section>

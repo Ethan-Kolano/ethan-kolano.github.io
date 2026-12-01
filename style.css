@@ -148,6 +148,13 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 }
 .card:hover img { transform: translateY(-3px); border-color: var(--accent); }
 .card:hover span { color: var(--accent); }
+.card__caption {
+  margin: -0.4rem 0 0;
+  text-align: center;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
 
 /* ---------- Project pages ---------- */
 .back {
@@ -289,11 +296,12 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   background: var(--placeholder);
 }
 .gallery .tall { aspect-ratio: 3 / 4; }
-.gallery .cad { aspect-ratio: 6 / 5; }
 
 .gallery figure.wide { grid-column: 1 / -1; }
 .gallery figure.wide img { aspect-ratio: auto; object-fit: contain; background: #fff; }
 .gallery img.fit { object-fit: contain; background: #fff; }
+.gallery figure.solo { width: calc(50% - 0.5rem); justify-self: center; }
+@media (max-width: 640px) { .gallery figure.solo { width: 100%; } }
 
 .footer {
   margin-top: 4rem;
@@ -320,3 +328,102 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   .card img { transition: none; }
   .card:hover img { transform: none; }
 }
+
+/* ---------- Project pages: key contributions box ---------- */
+.highlights {
+  margin-top: 1.75rem;
+  max-width: 40rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+}
+.highlights h2 {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.highlights ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+/* ---------- Project pages: CAD figure (tall section + stacked close-ups) ---------- */
+.cad-figure {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 2.5rem;
+  align-items: start;
+}
+.cad-figure figure,
+.wide-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.cad-figure__side { display: grid; gap: 1rem; }
+.cad-figure img,
+.wide-figure img {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.cad-figure figcaption,
+.wide-figure figcaption {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.wide-figure { margin-top: 2rem; }
+.cad-figure + .wide-figure + .details,
+.wide-figure + .details { margin-top: 2.5rem; }
+
+@media (max-width: 640px) {
+  .cad-figure { grid-template-columns: 1fr; }
+}
+
+/* ---------- Project pages: spec table ---------- */
+.spec { margin-top: 2.5rem; max-width: 40rem; }
+.spec h2 {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.spec__scroll { overflow-x: auto; }
+.spec table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.925rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.spec th, .spec td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.spec tbody tr:last-child th, .spec tbody tr:last-child td { border-bottom: 0; }
+.spec thead th { font-weight: 600; }
+.spec tbody th { font-weight: 500; color: var(--muted); }
+.spec td { font-variant-numeric: tabular-nums; }
+.spec__note { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--muted); }
+
+.media-pair img.fit { object-fit: contain; background: #fff; }

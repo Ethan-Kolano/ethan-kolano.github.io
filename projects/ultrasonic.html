@@ -19,6 +19,17 @@
       <p class="summary">A proof-of-concept laparoscope attachment that uses a piezoelectric ring to vibrate a lens cover at ultrasonic frequencies, atomizing fluid off the lens without removing the scope from the patient.</p>
     </header>
 
+    <!-- Key contributions: the 30-second version of the page. -->
+    <aside class="highlights" aria-label="Key contributions">
+      <h2>Key contributions</h2>
+      <ul>
+        <li>Did all of the CAD in Fusion 360, including a 3D-printed housing that suspends the lens and piezo on a Kapton film so they can vibrate freely.</li>
+        <li>Sized the lens by hand to resonate at the piezo's 33&nbsp;kHz, modeling it as a clamped plate and solving for a 1.94&nbsp;mm thickness.</li>
+        <li>Chose fused silica for the lens with a Pugh matrix and picked a stiff epoxy, both to keep vibration damping low.</li>
+        <li>Etched the lens in the cleanroom and assembled the prototype, which atomized water off the lens as proof of concept.</li>
+      </ul>
+    </aside>
+
     <!-- Main CAD view and demo video, side by side (they stack on phones).
          The square photo images/ultrasonic.jpg is the home page card. -->
     <div class="media-pair">
@@ -68,7 +79,7 @@
       <section>
         <h2>Lessons Learned</h2>
         <p>Every bonded surface needs the same attention as the critical one. We put a lot of effort into etching the lens, but the bond failed at the piezo.</p>
-        <p>The glue fixture was our big budget surprise. The design got more complicated once it went through the machine shop, and the bill came back at about $1,300 (yikes!), roughly 5x what we expected. We got it negotiated down, but next time I'd sit down with the machinist early to keep the design as simple as possible while still doing its job, and get a quote before anything gets cut.</p>
+        <p>The glue fixture was our big budget surprise. The design got more complicated once it went through the machine shop, and the bill came back at about $1,300, roughly 5x what we expected. We negotiated it down, but next time I'd sit down with the machinist early to keep the design as simple as possible while still doing its job, and get a quote before anything gets cut.</p>
       </section>
     </div>
 
@@ -81,7 +92,7 @@
       </figure>
       <figure>
         <img src="../images/ultrasonic-cleanroom.jpg" alt="Ethan in a cleanroom suit inside the micro/nano fabrication cleanroom">
-        <figcaption>Cleanroom time!!</figcaption>
+        <figcaption>Etching the lens in the cleanroom.</figcaption>
       </figure>
       <figure>
         <img src="../images/ultrasonic-fixture.jpg" alt="Machined aluminum glue fixture holding the bonded lens, piezo, and Kapton film">
