@@ -16,7 +16,7 @@
     <header class="project-header">
       <h1>Rocky</h1>
       <p class="meta">Personal project · Summer 2026&ndash;present · In progress</p>
-      <p class="summary">A five-legged walking robot modeled on Rocky from Project Hail Mary. I tested its motion in a physics simulation built from my CAD model, and the fully printed, shelled robot now walks and emotes on real hardware. I'm currently adding sensors and onboard control.</p>
+      <p class="summary">A five-legged walking robot modeled on Rocky from Project Hail Mary. I tested its motion in a physics simulation built from my CAD model, and the fully printed, shelled robot now walks and emotes on real hardware. I'm currently refining voice control and adding sensors.</p>
     </header>
 
     <!-- Key contributions: the 30-second version of the page. -->
@@ -24,7 +24,7 @@
       <h2>Key contributions</h2>
       <ul>
         <li>Designed every mechanical part in Fusion 360: five 3-servo legs, brackets, body plates, and a printed rock shell.</li>
-        <li>Brought the CAD into a PyBullet simulation and corrected the part masses with slicer weights so the sim matched the hardware.</li>
+        <li>Brought the CAD into a PyBullet simulation to test motions before running them on the real robot.</li>
         <li>Fixed tipping in Rocky's uneven five-leg layout by repositioning the feet, raising the worst-case stability margin from 34&nbsp;mm to 81&nbsp;mm.</li>
         <li>Printed, wired, and assembled the full robot, which walks and emotes on real hardware with the shell on.</li>
       </ul>
@@ -52,13 +52,13 @@
 
       <section>
         <h2>My Role</h2>
-        <p>The physical robot is all mine. I did all of the mechanical design in Fusion 360, 3D printed and assembled every part, and soldered and wired the electronics. The control code and PyBullet simulation were written with heavy help from Claude (AI), while I set what Rocky needed to do, tested gait and stability in the sim, and tracked down failures until they were fixed. My brother is joining for the next phase, working on vision and autonomy.</p>
+        <p>The physical robot is all mine. I did all of the mechanical design in Fusion 360, 3D printed and assembled every part, and soldered and wired the electronics. The control code and PyBullet simulation were written with heavy help from Claude (AI), while I set what Rocky needed to do, tested gait and stability in the sim, and tracked down failures until they were fixed. My brother has since joined, working mainly on vision.</p>
       </section>
 
       <section>
         <h2>Design Process</h2>
         <ul>
-          <li><strong>Mechanical design.</strong> Every part was modeled in Fusion 360 and 3D printed. Each leg has two DS3218 servos at the hip and an MG995 at the knee. Two PCA9685 driver boards control all 15 servos from an Arduino, powered by a 3S LiPo stepped down to 6&nbsp;V.</li>
+          <li><strong>Mechanical design.</strong> Every part was modeled in Fusion 360 and 3D printed. Each leg has DS3218 servos at the hip pitch and knee joints and an MG996R at the hip yaw. Two PCA9685 driver boards control all 15 servos from an Arduino, powered by a 3S LiPo stepped down to 6&nbsp;V.</li>
           <li><strong>Shell.</strong> I converted a rock-textured mesh into editable solids that loosely enclose each part. Mesh geometry doesn't edit like normal CAD features, so that was the slow part. The torso shell is split into printable pieces that attach with heat-set inserts near the base and magnets higher up.</li>
           <li><strong>A simulation built from the CAD.</strong> I brought the CAD model into PyBullet, a physics engine, so I could test motions before risking the hardware. Since the sim calculates real physics, the masses and inertias had to be accurate to tell whether the motors could actually lift and move everything. To make the model more accurate, I corrected the part weights exported from Fusion using the weights from the slicer.</li>
           <li><strong>Sim-first testing.</strong> Every gait, pose, and emote ran in the sim first. When something failed, I pinned down which leg it was and what it did, worked out a fix, retested, and only then ran it on the robot.</li>
@@ -67,32 +67,104 @@
         </ul>
       </section>
 
+    </div>
+
+    <!-- LEG BREAKDOWN: four short sections. The pictures carry only numbers and letters, so all the words are editable here. -->
+    <div class="leg">
       <section>
-        <h2>Where It Stands</h2>
-        <p>Rocky is fully printed and assembled, with the rock shell on every leg and on the body, and he has walked and emoted with the full shell on. Widening the stance raised the worst-case stability margin in the simulation from 34&nbsp;mm to 81&nbsp;mm.</p>
-        <p>Right now I'm testing on the real robot: calibrating joint angles, refining the gait and emotes, and tracking down a servo that occasionally cuts out, which looks like a wiring issue. I'm also testing the ToF distance sensors and moving control over to a Jetson Orin Nano. The shell around the upper legs near the hips still needs some work.</p>
+        <h2>Inside a Leg</h2>
+        <p>Every leg has three joints: hip yaw, hip pitch, and knee. Here's one pulled apart.</p>
+        <div class="leg-split">
+          <img src="../images/rocky-leg-exploded.jpg" alt="Exploded CAD view of one Rocky leg with numbers on the main parts">
+          <ol>
+            <li>Hip yaw servo (MG996R) in a printed holder that bolts to the body.</li>
+            <li>Bracket half with a pocket that the servo horn fits into.</li>
+            <li>25T aluminium horn. The plastic ones stripped, mostly at the knees, so I swapped all of them.</li>
+            <li>Hip bracket, printed as two pieces and joined with #6-32 screws and nuts.</li>
+            <li>Thigh. One print holds both the hip pitch and knee servos.</li>
+            <li>Hip pitch and knee servos (DS3218), each held with two screws and nuts.</li>
+            <li>Pivot screw and nut, on the side opposite the horn.</li>
+            <li>Shin, with the knee fork built into the rock shell.</li>
+          </ol>
+        </div>
       </section>
 
       <section>
-        <h2>What's Next</h2>
+        <h2>How a Joint Works</h2>
+        <p>The servo drives each joint through the horn on one side, and a screw supports the other side. At the hips, that screw has a nut on the end to keep tension and cut down on play. At the knee there's no nut. The screw slides into a groove instead, which works because the load there always pushes down, and it made assembly much easier with fewer parts.</p>
+        <figure>
+          <img src="../images/rocky-leg-joint.jpg" alt="Section through the hip pitch joint next to two views of the horn pocket, empty and with the horn in it">
+          <figcaption>Hip pitch joint cut along its axis (red line), and the horn pocket with and without the horn. The horn is orange, the servo dark gray, screws and nut light gray, and printed parts blue.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Wiring</h2>
+        <p>The leads have to get from the servos back to the driver boards without getting snagged or tugged as the joints move.</p>
+        <figure>
+          <img src="../images/rocky-leg-wiring.jpg" alt="See-through side view of a leg with the knee, hip pitch, and hip yaw servo leads drawn in">
+          <figcaption>Knee lead in red, hip pitch in purple, hip yaw in green, traced from the real robot onto the CAD.</figcaption>
+        </figure>
+        <ol type="A">
+          <li>The knee lead runs along the underside of the thigh.</li>
+          <li>It's looped near the end closest to the body, because the servo extension kept getting stuck in the cable pocket.</li>
+          <li>Slack loops where needed, so the joints get their full range without pulling on the cable.</li>
+          <li>The knee and hip pitch leads pass through a hole in one side of the hip bracket and out the side of the hip yaw holder.</li>
+          <li>Hip yaw didn't need any relief, since it stays close enough to the drivers.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>How I Printed It</h2>
+        <div class="leg-pair">
+          <figure>
+            <img src="../images/rocky-leg-print-side.jpg" alt="Hip bracket lying on its side on the print bed, with layer lines">
+            <figcaption>Hip brackets went on their side, so the downward load doesn't act on the weak layer lines.</figcaption>
+          </figure>
+          <figure>
+            <img src="../images/rocky-leg-print-flat.jpg" alt="Horn-side bracket half lying flat on the print bed with the horn pocket facing up">
+            <figcaption>The horn-side halves were printed flat, so the horn pocket came out accurate.</figcaption>
+          </figure>
+        </div>
+        <p>I mixed print settings to put strength where it's needed and keep everything else light, since Rocky has to carry all of that weight.</p>
+        <div class="spec">
+          <div class="spec__scroll">
+            <table>
+              <thead>
+                <tr><th scope="col">Part</th><th scope="col">Walls</th><th scope="col">Infill</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Thigh, hip brackets, horn-side halves</th><td>3</td><td>10%</td></tr>
+                <tr><th scope="row">Bottom leg shell</th><td>2</td><td>10%</td></tr>
+                <tr><th scope="row">Other leg shells, reinforced around screws and magnets</th><td>1</td><td>5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="details">
+      <section>
+        <h2>Where It Stands / What's Next</h2>
+        <p>A Jetson Orin Nano now runs Rocky, sending motions to the Arduino, and I can drive him with an Xbox controller. He already takes voice commands and runs a local LLM, built on a framework my brother started. Next up:</p>
         <ul>
           <li>Finish the shell around the upper legs near the hips.</li>
-          <li>Fix the servo dropout, then keep refining the gait and emotes on the real robot.</li>
-          <li>Finish integrating the ToF sensors and the camera.</li>
-          <li>Voice commands and basic LLM control. My brother is leading that side, and it's close to first tests.</li>
-          <li>Add more emotes.</li>
+          <li>Keep refining the gait and emotes on the real robot, and add more emotes.</li>
+          <li>Add ToF distance sensors and a camera.</li>
+          <li>Refine the voice commands and local LLM.</li>
         </ul>
       </section>
 
       <section>
         <h2>Tools Used</h2>
-        <p>Fusion 360, 3D printing, PyBullet (Python), Arduino, Claude (AI).</p>
+        <p>Fusion 360, 3D printing, PyBullet (Python), Arduino, Jetson Orin Nano, Claude (AI).</p>
       </section>
 
       <section>
         <h2>What I've Learned So Far</h2>
         <p>A simulation is only as good as what you put into it. Accurate part masses and friction coefficients are essential to getting results you can trust. Fusion first gave the printed parts the weight of solid plastic, so the sim said the servos couldn't lift Rocky when they actually could.</p>
-        <p>I wanted to see how capable AI is on a real project. It can write more complex code much faster than I can, but it can't see what it's doing. My job was figuring out why things were failing and describing those failures precisely, so the AI could handle the code changes.</p>
+        <p>Rocky is only as good as his weakest part. First the plastic servo horns stripped, so I switched to metal ones. Then the knees couldn't supply enough torque to hold him upright, so I swapped them with the stronger servos from the hip yaw, and he walked better. Each fix showed me the next weak spot.</p>
       </section>
     </div>
 
@@ -105,17 +177,9 @@
         <img src="../images/rocky-render.jpg" alt="Fusion 360 render of the full Rocky assembly with the rock shell on the body and all five legs">
         <figcaption>The full assembly in Fusion 360 with the rock shell on.</figcaption>
       </figure>
-      <figure>
-        <img class="tall" src="../images/rocky-leg-frame.jpg" alt="One Rocky leg in Fusion 360 without its shell, showing the printed frame and three servos">
-        <figcaption>A leg without its shell: printed frame, two hip servos, and a knee servo.</figcaption>
-      </figure>
-      <figure>
-        <img class="tall" src="../images/rocky-leg-shell.jpg" alt="The same Rocky leg with the rock-textured shell over the upper and lower leg">
-        <figcaption>The same leg with the rock shell over it.</figcaption>
-      </figure>
       <figure class="wide solo">
-        <video class="tall" src="../images/rocky-sim-wave-shell.mp4" poster="../images/rocky-sim-wave-shell-poster.jpg" autoplay muted loop playsinline aria-label="Rocky raising one leg and waving in the simulation"></video>
-        <figcaption>The same wave, tested in the sim before running it on the robot.</figcaption>
+        <img class="tall" src="../images/rocky-leg-shell.jpg" alt="One Rocky leg with the rock-textured shell over the upper and lower leg">
+        <figcaption>One leg with the rock shell over it.</figcaption>
       </figure>
     </div>
 
