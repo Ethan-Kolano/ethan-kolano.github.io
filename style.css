@@ -463,3 +463,28 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 @media (max-width: 480px) {
   .gallery--renders { grid-template-columns: 1fr; }
 }
+
+/* ---------- RC car page ---------- */
+.leg ul { margin: 1rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.75rem; max-width: 40rem; }
+.shift-intro { margin-top: 1.5rem !important; }
+.shift-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.shift-row--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.spec--wrap th, .spec--wrap td { white-space: normal; padding-inline: 0.6rem; }
+.wide-figure--narrow { max-width: 34rem; margin-inline: auto; }
+@media (max-width: 640px) {
+  .shift-row { grid-template-columns: 1fr; }
+  .spec--wrap table { font-size: 0.8rem; }
+  .spec--wrap th, .spec--wrap td { padding-inline: 0.35rem; }
+}
+
+/* ---------- Home: center a lone last card ---------- */
+.grid .card:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 1rem); justify-self: center; }
+@media (max-width: 640px) {
+  .grid .card:last-child:nth-child(odd) { width: calc(50% - 0.5rem); }
+}
+
+/* ---------- Click-to-enlarge images (zoom.js) ---------- */
+.zoom { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; margin: 0; padding: 1rem; border: 0; background: rgba(10, 13, 18, 0.9); cursor: zoom-out; }
+.zoom img { width: 100%; height: 100%; object-fit: contain; }
+.gallery figure.solo:only-child { grid-column: 1 / -1; }
+@media (max-width: 640px) { .gallery figure.solo:only-child { width: 100%; } }

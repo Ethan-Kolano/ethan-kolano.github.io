@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RC Car with a Shifting Transmission | Ethan Kolano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="../index.html">&larr; All projects</a>
+
+    <header class="project-header">
+      <h1>RC Car with a Shifting Transmission</h1>
+      <p class="meta">Machine Design (ME 371) · Robot Heptathlon · Fall 2025 · 4-person team</p>
+      <p class="summary">A 3D-printed RC car with a three-gear sliding-mesh transmission, shifted by a micro servo through a rack and pinion, so one small motor can haul weight up a ramp, sprint, and shuttle back and forth.</p>
+    </header>
+
+    <!-- Key contributions: the 30-second version of the page. -->
+    <aside class="highlights" aria-label="Key contributions">
+      <h2>Key contributions</h2>
+      <ul>
+        <li>Did the calculations, design, CAD, 3D printing, code, and testing.</li>
+        <li>Designed a transmission with strength, speed, and reverse gears, shifted by a servo-driven rack and pinion with two forks.</li>
+        <li>Solved gear jamming by switching the motor to PWM, so the input shaft turns slowly while the gears slide into mesh.</li>
+        <li>Placed 3rd in strength and 2nd in agility out of 20 teams, with $17.66 in parts.</li>
+      </ul>
+    </aside>
+
+    <!-- Finished car and shifting video, side by side (they stack on phones).
+         images/rc-car-card.jpg is the home page card. -->
+    <div class="media-pair">
+      <figure>
+        <img src="../images/rc-car-built.jpg" alt="The finished car: green printed frame with the gear train, battery pack, wiring, and doubled front wheels">
+        <figcaption>The finished car, with the transmission inside the printed frame and doubled front wheels.</figcaption>
+      </figure>
+      <figure>
+        <video src="../images/rc-car-shift-demo.mp4" poster="../images/rc-car-shift-demo-poster.jpg" autoplay muted loop playsinline aria-label="The rack and pinion sliding the gear hub between gears while the car is run from a remote"></video>
+        <figcaption>Bench test of an earlier build: the servo sliding the gear hub between gears from the remote.</figcaption>
+      </figure>
+    </div>
+
+    <div class="details">
+      <section>
+        <h2>Problem / Goal</h2>
+        <p>The Robot Heptathlon scored one car on seven benchmarks: pulling weight up a ramp, speed, agility (1&nbsp;m back and forth, 8 round trips in a minute), cost (under $20), complexity (taking it apart quickly), durability (a weight dropped on it from 1&nbsp;ft), and quality. We started with a motor, an Arduino, a servo, and a motor driver.</p>
+        <p>Pulling weight calls for a big gear reduction and sprinting calls for the opposite, so the car needed to change gears.</p>
+      </section>
+
+      <section>
+        <h2>My Role</h2>
+        <p>On a team of four, I did the calculations, design choices, CAD, 3D printing, motor and shifting code, and testing.</p>
+      </section>
+    </div>
+
+    <!-- GEAR TRAIN and SHIFTER: the two main mechanical sections. -->
+    <div class="leg">
+      <section>
+        <h2>The Gear Train</h2>
+        <p>I chose a sliding-mesh transmission because it was the simplest layout that did what we needed: only one part has to move. It uses three shafts.</p>
+        <ol>
+          <li><strong>Input.</strong> Driven directly by the motor. A hub with three gears slides along its D-shaped profile and always spins with it.</li>
+          <li><strong>Compound.</strong> Two gear pairs, one for strength and one for speed. They spin freely and are held in place along the shaft, so they can stay meshed with the output and only drive it when the input engages them.</li>
+          <li><strong>Output.</strong> Carries the three driven gears and turns the wheels. Reverse skips the compound shaft and meshes straight with the input, which flips the direction.</li>
+        </ol>
+        <figure>
+          <img src="../images/rc-car-gear-train.jpg" alt="Colored CAD view of the three shafts with all gears, the motor, and the servo with its rack and pinion">
+          <figcaption>The gear train from the CAD. Yellow gears are the speed path, blue is reverse, and green is strength.</figcaption>
+        </figure>
+        <p class="shift-intro">The same gears seen from above, with the hub slid to each of its three positions:</p>
+        <div class="shift-row">
+          <figure>
+            <a href="../images/rc-car-shift-speed.jpg"><img src="../images/rc-car-shift-speed.jpg" alt="Top view with the hub in the speed position, yellow gears engaged"></a>
+            <figcaption><strong>Speed</strong><br>2.37:1 step-up<br>40&rarr;25, 40&rarr;27</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/rc-car-shift-reverse.jpg"><img src="../images/rc-car-shift-reverse.jpg" alt="Top view with the hub in the reverse position, blue gears engaged"></a>
+            <figcaption><strong>Reverse</strong><br>1.04:1 step-up<br>49&rarr;47</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/rc-car-shift-strength.jpg"><img src="../images/rc-car-shift-strength.jpg" alt="Top view with the hub in the strength position, green gears engaged"></a>
+            <figcaption><strong>Strength</strong><br>6.38:1 reduction<br>19&rarr;48, 19&rarr;48</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <h2>The Shifter</h2>
+        <p>A micro servo turns a pinion that drives a rack. Two forks on the rack sit in grooves at each end of the gear hub and slide it along the input shaft. I sized the rack and pinion so the servo only travels as far as the three positions need, with a little margin, to get as much force as possible out of a small servo.</p>
+        <div class="shift-row shift-row--two">
+          <figure>
+            <img src="../images/rc-car-shifter.jpg" alt="CAD view of the servo, pinion, rack, and two forks holding the three-gear hub">
+            <figcaption>Servo, pinion, rack, and forks on the gear hub.</figcaption>
+          </figure>
+          <figure>
+            <img src="../images/rc-car-shifter-exploded.jpg" alt="The gear hub lifted off the two forks, showing the grooves the forks fit into">
+            <figcaption>Hub lifted off. The forks fit its grooves, so it can spin freely while the rack positions it.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <h2>Getting It to Shift</h2>
+        <ul>
+          <li><strong>Jamming.</strong> Sliding a full-speed gear into a stopped one often jammed. The starting code only switched the motor fully on or off, so I moved it to a PWM pin. A shift stops the input shaft, then turns it slowly while the hub slides over, so the teeth can find each other.</li>
+          <li><strong>Clearance.</strong> Each gear has to clear its neighbors as the hub moves. I placed the gears step by step in CAD and spaced mating gears slightly farther apart than ideal to give them room.</li>
+          <li><strong>D-shaft fits.</strong> Gears had to press onto the shafts without being impossible to fit or loose enough to round out. I printed test pieces until the fit was right and reinforced the pocket with thin copper sheet.</li>
+          <li><strong>Manual and automatic.</strong> The car is run from a remote and has both shifting modes. I used manual in competition because it was less likely to get stuck in a long malfunction.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Taking the Drop</h2>
+        <p>I first tried a foam-padded roof, then switched to sending the load straight through the front wheels. Test wheels at 20% infill shattered under a 5&nbsp;kg drop while 100% infill wheels survived, so the final car has doubled, reinforced front wheels.</p>
+      </section>
+    </div>
+
+    <div class="details">
+      <section>
+        <h2>Results</h2>
+        <p>The car placed 3rd in strength and 2nd in agility out of 20 teams, made 11 round trips where 8 were required, and met the speed target of 1&nbsp;m/s. Parts cost $17.66 against a $20 limit.</p>
+        <p>In the durability test it passed a 2&nbsp;kg drop but failed at 5&nbsp;kg: the rear axle, already broken in the strength test, separated on impact. The front wheels were undamaged.</p>
+      </section>
+    </div>
+
+    <div class="spec spec--wrap">
+      <h2>Predicted vs. Real</h2>
+      <div class="spec__scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Check</th><th scope="col">Predicted</th><th scope="col">Safety factor</th><th scope="col">Real</th><th scope="col">Differ&shy;ence</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Payload up 15&deg; ramp</th><td>3.82&nbsp;kg</td><td>1.40</td><td>4&nbsp;kg</td><td>+5%</td></tr>
+            <tr><th scope="row">Speed on flat ground</th><td>1.24&nbsp;m/s</td><td>1.24</td><td>1.05&nbsp;m/s</td><td>&minus;15%</td></tr>
+            <tr><th scope="row">Round trips in 60&nbsp;s</th><td>11</td><td>1.47</td><td>11</td><td>0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="spec__note">Difference is (real &minus; predicted) / predicted. I redid the calculations after the project with tooth counts from the final CAD, assuming 90% efficiency per gear mesh, 0.03 rolling resistance, and 1.5&nbsp;s per shift. The ramp safety factor is motor torque margin at the 2.5&nbsp;kg design payload; the agility one is for the 8 required trips. The speed model gives top speed and ignores the time it takes to get there.</p>
+    </div>
+
+    <figure class="wide-figure wide-figure--narrow">
+      <a href="../images/rc-car-calcs.jpg"><img src="../images/rc-car-calcs.jpg" alt="Handwritten gear ratio math: assumptions, gear ratio table, ramp, speed, agility, and impact calculations"></a>
+      <figcaption>Hand calculations, redone after the project. Select to enlarge.</figcaption>
+    </figure>
+
+    <div class="details">
+      <section>
+        <h2>Tools Used</h2>
+        <p>Fusion 360, 3D printing (PLA), Arduino.</p>
+      </section>
+
+      <section>
+        <h2>Lessons Learned</h2>
+        <p>A small control change can fix a mechanical problem. Running the motor on PWM solved the jamming without a new transmission design.</p>
+      </section>
+    </div>
+
+    <div class="gallery">
+      <figure class="solo">
+        <video class="tall" src="../images/rc-car-agility.mp4" poster="../images/rc-car-agility-poster.jpg" autoplay muted loop playsinline aria-label="The car driving on a taped course"></video>
+        <figcaption>Running on the taped course.</figcaption>
+      </figure>
+    </div>
+
+    <p class="footer"><a href="../index.html">&larr; Back to all projects</a></p>
+  </main>
+  <script src="../zoom.js"></script>
+</body>
+</html>
