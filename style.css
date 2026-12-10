@@ -477,10 +477,17 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   .spec--wrap th, .spec--wrap td { padding-inline: 0.35rem; }
 }
 
-/* ---------- Home: center a lone last card ---------- */
-.grid .card:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 1rem); justify-self: center; }
+/* Home grid: two cards on top, three underneath, all the same size.
+   The grid is a bit wider than the text column so three full-size cards fit. */
+.grid { grid-template-columns: repeat(6, minmax(0, 1fr)); width: min(61rem, 100vw - 3rem); max-width: none; margin-left: 50%; translate: -50% 0; }
+.grid .card { grid-column: span 2; }
+.grid .card:nth-child(1) { grid-column: 2 / span 2; }
+.grid .card:nth-child(2) { grid-column: 4 / span 2; }
+/* On phones: two per row, with the odd one centred */
 @media (max-width: 640px) {
-  .grid .card:last-child:nth-child(odd) { width: calc(50% - 0.5rem); }
+  .grid { width: auto; margin-left: 0; translate: none; }
+  .grid .card:nth-child(n) { grid-column: span 3; }
+  .grid .card:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 0.5rem); justify-self: center; }
 }
 
 /* ---------- Click-to-enlarge images (zoom.js) ---------- */
