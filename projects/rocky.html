@@ -46,7 +46,7 @@
     <div class="details">
       <section>
         <h2>Problem / Goal</h2>
-        <p>I loved Project Hail Mary and wanted to build my first real robot: a real-life Rocky. The end goal is a Rocky that wanders the house on its own and interacts with people, using computer vision, distance sensors, and a Rocky LLM. Along the way it has to look like Rocky from the movie, so any change that made it more stable but less Rocky-like was out.</p>
+        <p>I loved Project Hail Mary and wanted to build my first real robot: a real-life Rocky. The end goal is a Rocky that wanders the house on its own and interacts with people, using computer vision, distance sensors, and a local LLM. Along the way it has to look like Rocky from the movie, so any change that made it more stable but less Rocky-like was out.</p>
       </section>
 
       <section>
@@ -66,7 +66,7 @@
           <ol>
             <li>Hip yaw servo (MG996R) in a printed holder that bolts to the body.</li>
             <li>Bracket half with a pocket that the servo horn fits into.</li>
-            <li>25T aluminium horn. The plastic ones stripped, mostly at the knees, so I swapped all of them.</li>
+            <li>25T aluminum horn. The plastic ones stripped, mostly at the knees, so I swapped all of them.</li>
             <li>Hip bracket, printed as one solid piece.</li>
             <li>Thigh. One print holds both the hip pitch and knee servos.</li>
             <li>Hip pitch and knee servos (DS3218), each held with two screws and nuts.</li>
@@ -79,7 +79,7 @@
       <section>
         <h2>Design Choices</h2>
         <ul>
-          <li><strong>Servos.</strong> Rocky needs 15 servos and is self-funded, so cost per servo mattered. At about $15 each, the DS3218 fit that budget for the joints that carry real load. Hip pitch carries the most load, so it got one from the start. I first put the other strong servos at hip yaw, but testing showed the knees carry more, so I swapped them.</li>
+          <li><strong>Servos.</strong> Rocky needs 15 servos and is self-funded, so cost per servo mattered. At about $15 each, the DS3218 fit that budget for the joints that carry real load. Hip pitch carries the most load, so it got one from the start. I first put the other strong servos at hip yaw, but testing showed the knees needed them more than the hip yaw did, so I moved them to the knees.</li>
           <li><strong>Three joints per leg.</strong> Three is the minimum that lets a leg look like Rocky's and still walk. A fourth joint at the knee would give freer movement, but three kept him movie-accurate.</li>
           <li><strong>One-piece hip bracket.</strong> The hip bracket is a single solid print, printed at an angle so it stays strong under the leg's load.</li>
           <li><strong>Shell: looks over access.</strong> I converted a rock-textured mesh into editable solids that loosely enclose each part. The goal is an accurate Rocky that feels solid, so the torso pieces screw into heat-set inserts from the inside, which keeps visible holes to a minimum, with magnets higher up. The tradeoff is that reaching the electronics takes a lot of screws. That's fine once they're settled, but wiring the ToF sensors will mean opening it often, so I plan to hold the top pieces with more magnets. If serviceability were the main goal, I'd have designed access panels instead.</li>
