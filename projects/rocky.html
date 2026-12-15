@@ -16,7 +16,7 @@
     <header class="project-header">
       <h1>Rocky</h1>
       <p class="meta">Personal project · Summer 2026&ndash;present · In progress</p>
-      <p class="summary">A five-legged walking robot modeled on Rocky from Project Hail Mary. I tested its motion in a physics simulation built from my CAD model, and the fully printed, shelled robot now walks and emotes on real hardware. I'm currently refining voice control and adding sensors.</p>
+      <p class="summary">A five-legged walking robot modeled on Rocky from Project Hail Mary. I tested its motion in a physics simulation built from my CAD model, and the fully printed, shelled robot now walks and emotes on real hardware.</p>
     </header>
 
     <!-- Key contributions: the 30-second version of the page. -->
@@ -46,25 +46,12 @@
     <div class="details">
       <section>
         <h2>Problem / Goal</h2>
-        <p>I loved Project Hail Mary and wanted to challenge myself by building my first real robot. I thought it would be super cool to have a real-life Rocky just chilling in my house.</p>
-        <p>The end goal is a Rocky that can wander around the house on its own and interact with people. The plan is to get there with computer vision, distance sensors, and a Rocky LLM. Along the way, it has to look like Rocky from the movie, so any change that made it more stable but less Rocky-like was out.</p>
+        <p>I loved Project Hail Mary and wanted to build my first real robot: a real-life Rocky. The end goal is a Rocky that wanders the house on its own and interacts with people, using computer vision, distance sensors, and a Rocky LLM. Along the way it has to look like Rocky from the movie, so any change that made it more stable but less Rocky-like was out.</p>
       </section>
 
       <section>
         <h2>My Role</h2>
         <p>The physical robot is all mine. I did all of the mechanical design in Fusion 360, 3D printed and assembled every part, and soldered and wired the electronics. The control code and PyBullet simulation were written with heavy help from Claude (AI), while I set what Rocky needed to do, tested gait and stability in the sim, and tracked down failures until they were fixed. My brother has since joined, working mainly on vision.</p>
-      </section>
-
-      <section>
-        <h2>Design Process</h2>
-        <ul>
-          <li><strong>Mechanical design.</strong> Every part was modeled in Fusion 360 and 3D printed. Each leg has DS3218 servos at the hip pitch and knee joints and an MG996R at the hip yaw. Two PCA9685 driver boards control all 15 servos from an Arduino, powered by a 3S LiPo stepped down to 6&nbsp;V.</li>
-          <li><strong>Shell.</strong> I converted a rock-textured mesh into editable solids that loosely enclose each part. Mesh geometry doesn't edit like normal CAD features, so that was the slow part. The torso shell is split into printable pieces that attach with heat-set inserts near the base and magnets higher up.</li>
-          <li><strong>A simulation built from the CAD.</strong> I brought the CAD model into PyBullet, a physics engine, so I could test motions before risking the hardware. Since the sim calculates real physics, the masses and inertias had to be accurate to tell whether the motors could actually lift and move everything. To make the model more accurate, I corrected the part weights exported from Fusion using the weights from the slicer.</li>
-          <li><strong>Sim-first testing.</strong> Every gait, pose, and emote ran in the sim first. When something failed, I pinned down which leg it was and what it did, worked out a fix, retested, and only then ran it on the robot.</li>
-          <li><strong>Staying upright.</strong> Rocky's odd geometry, with five legs instead of six and uneven spacing between them, made a stable walking gait a real challenge. Even with a simple wave gait, lifting certain legs moved the center of mass outside the planted feet, and Rocky would tip slightly. To fix it, I rotated where each foot rests to widen the footprint and shifted the center of mass ahead of certain lifts.</li>
-          <!-- TODO: gait-testing bullet (comparison of 15 gaits) once Ethan finds the results -->
-        </ul>
       </section>
 
     </div>
@@ -90,6 +77,16 @@
       </section>
 
       <section>
+        <h2>Design Choices</h2>
+        <ul>
+          <li><strong>Servos.</strong> Rocky needs 15 servos and is self-funded, so cost per servo mattered. At about $15 each, the DS3218 fit that budget for the joints that carry real load. Hip pitch carries the most load, so it got one from the start. I first put the other strong servos at hip yaw, but testing showed the knees carry more, so I swapped them.</li>
+          <li><strong>Three joints per leg.</strong> Three is the minimum that lets a leg look like Rocky's and still walk. A fourth joint at the knee would give freer movement, but three kept him movie-accurate.</li>
+          <li><strong>One-piece hip bracket.</strong> The hip bracket is a single solid print, printed at an angle so it stays strong under the leg's load.</li>
+          <li><strong>Shell: looks over access.</strong> I converted a rock-textured mesh into editable solids that loosely enclose each part. The goal is an accurate Rocky that feels solid, so the torso pieces screw into heat-set inserts from the inside, which keeps visible holes to a minimum, with magnets higher up. The tradeoff is that reaching the electronics takes a lot of screws. That's fine once they're settled, but wiring the ToF sensors will mean opening it often, so I plan to hold the top pieces with more magnets. If serviceability were the main goal, I'd have designed access panels instead.</li>
+        </ul>
+      </section>
+
+      <section>
         <h2>How a Joint Works</h2>
         <p>The servo drives each joint through the horn on one side, and a screw supports the other side. At the hips, that screw has a nut on the end to keep tension and cut down on play. At the knee there's no nut. The screw slides into a groove instead, which works because the load there always pushes down, and it made assembly much easier with fewer parts.</p>
         <figure>
@@ -100,7 +97,7 @@
 
       <section>
         <h2>Wiring</h2>
-        <p>The leads have to get from the servos back to the driver boards without getting snagged or tugged as the joints move.</p>
+        <p>All 15 servos run off two PCA9685 driver boards and an Arduino, powered by a 3S LiPo stepped down to 6&nbsp;V. The leads have to get from each servo back to the boards without getting snagged or tugged as the joints move.</p>
         <figure>
           <img src="../images/rocky-leg-wiring.jpg" alt="See-through side view of a leg with the knee, hip pitch, and hip yaw servo leads drawn in">
           <figcaption>Knee lead in red, hip pitch in purple, hip yaw in green, traced from the real robot onto the CAD.</figcaption>
@@ -124,10 +121,20 @@
           <a href="../images/rocky-calcs-2.jpg"><img src="../images/rocky-calcs-2.jpg" alt="Hand calculations, page 2: hip pitch and knee torque on leg 2, a results table, ideas for improvement, and a comparison with PyBullet"></a>
           <figcaption>Worst case on leg 2, with legs 1 and 3 raised: hip pitch 1.63&nbsp;N&middot;m (83% of stall), knee 0.23&nbsp;N&middot;m (12%).</figcaption>
         </figure>
+        <figure>
+          <a href="../images/rocky-calcs-3.jpg"><img src="../images/rocky-calcs-3.jpg" alt="Hand calculations, page 3: the same worst case redone after tucking the knees from -28 to -41 degrees, with the new foot positions, moment balance, hip pitch and knee free body diagrams, and a before and after results table"></a>
+          <figcaption>After tucking the knees from &minus;28&deg; to &minus;41&deg;, same worst case: hip pitch 0.71&nbsp;N&middot;m (36% of stall), knee 0.73&nbsp;N&middot;m (37%). The load is now split evenly between the two servos.</figcaption>
+        </figure>
       </section>
     </div>
 
     <div class="details">
+      <section>
+        <h2>Simulation and Stability</h2>
+        <p>I brought the CAD model into PyBullet, a physics engine, so I could test motions before risking the hardware. Since the sim calculates real physics, the masses and inertias had to be accurate to tell whether the motors could actually lift and move everything. To make the model more accurate, I corrected the part weights exported from Fusion using the weights from the slicer.</p>
+        <p>Rocky's odd geometry, with five legs instead of six and uneven spacing between them, made a stable walking gait a real challenge. Even with a simple wave gait, lifting certain legs moved the center of mass outside the planted feet, and Rocky would tip slightly. To fix it, I rotated where each foot rests to widen the footprint and shifted the center of mass ahead of certain lifts.</p>
+      </section>
+
       <section>
         <h2>Where It Stands / What's Next</h2>
         <p>A Jetson Orin Nano now runs Rocky, sending motions to the Arduino, and I can drive him with an Xbox controller. He already takes voice commands and runs a local LLM, built on a framework my brother started. Next up:</p>
@@ -147,7 +154,7 @@
       <section>
         <h2>What I've Learned So Far</h2>
         <p>A simulation is only as good as what you put into it. Accurate part masses and friction coefficients are essential to getting results you can trust. Fusion first gave the printed parts the weight of solid plastic, so the sim said the servos couldn't lift Rocky when they actually could.</p>
-        <p>Rocky is only as good as his weakest part. First the plastic servo horns stripped, so I switched to metal ones. Then the knees couldn't supply enough torque to hold him upright, so I swapped them with the stronger servos from the hip yaw, and he walked better. Each fix showed me the next weak spot.</p>
+        <p>Rocky is only as good as his weakest part. First the plastic servo horns stripped, so I switched to metal ones. Then the knees couldn't keep up: on longer walks they visibly sagged out of position. I swapped in the stronger servos from the hip yaw and changed the knee angle in the stance, and he walked better. Each fix showed me the next weak spot.</p>
       </section>
     </div>
 
